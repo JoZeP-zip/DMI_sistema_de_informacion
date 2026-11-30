@@ -710,8 +710,12 @@ def generar_codigo_orden(conn) -> str:
         {"base": f"{base}%"},
     ).scalar() or 0
     return f"{base}-{int(total_dia) + 1:04d}"
-# Las comprobaciones de disponibilidad de Codespaces usan HEAD /.
-# FastAPI no crea esta variante automáticamente a partir de GET.
+
+@app.get("/health", include_in_schema=False)
+async def health():
+    return {"ok": True}
+
+
 @app.head("/", include_in_schema=False)
 async def healthcheck_root():
     return HTMLResponse(status_code=200)
